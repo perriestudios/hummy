@@ -90,10 +90,11 @@ These need investigation before committing to the architecture:
 - **Recording input**: choice of mic (onboard vs. external module) and how it interacts with simultaneous playback.
 - ~~**Storage medium**~~ — **Resolved 2026-07-04**: see [Storage](#storage). High-endurance microSD, read-only root + overlayfs, separate F2FS partition for recordings. No onboard-flash option exists on the Pi Zero 2 W, and no capacity reason to add USB storage.
 - **Enclosure vs. battery choice**: 18650 (higher capacity, larger) vs. slim LiPo pouch cell (lower capacity, thinner) — depends on how slim the enclosure needs to be.
+- **PCB approach**: a custom PCB is planned eventually, and if/when built it'll be a **carrier/HAT for the Pi Zero 2 W** (keeping the Zero 2 W as a complete module) rather than a fully custom board around a Compute Module — the latter was scoped out (fine-pitch Hirose connectors, 4-layer controlled-impedance stackup, designing in an SD interface, ~3A power budget, antenna certification constraints) and explicitly set aside for now. Deferred until after prototyping.
 
 ## Status
 
-Architecture decided (Raspberry Pi Zero 2 W + Linux + librespot + BlueZ). First BOM drafted — see [BOM.md](BOM.md). No code written yet.
+Architecture decided (Raspberry Pi Zero 2 W + Linux + librespot + BlueZ). First BOM drafted — see [BOM.md](BOM.md). Building the first prototype with off-the-shelf modules per that BOM before considering a custom PCB. No code written yet.
 
 ## License
 
