@@ -45,7 +45,7 @@ This README specs out the intended feature set and flags the open engineering qu
 - OS: Raspberry Pi OS Lite to start (fastest to prototype on); Buildroot considered later if boot time/power need tightening
 - Screen: TBD (size/type not yet chosen); SPI TFT is well-supported on this board
 - Buttons: volume, skip (±), plus TBD extras; standard GPIO, avoiding pins reserved for SPI
-- Storage: TBD (SD card vs. onboard flash) for recordings
+- Storage: high-endurance microSD card (e.g. SanDisk High Endurance, 64–128GB) — see [Storage](#storage) below for why
 - Bluetooth: onboard adapter for primary source/sink use; additional USB Bluetooth adapters needed for party mode (one per simultaneous output device)
 - Enclosure: not yet decided (wood / 3D-printed / metal under consideration) — needs to fit a Pi Zero 2 W board plus battery, roughly iPod-classic-sized rather than nano-slim if using an 18650 cell
 
@@ -61,6 +61,15 @@ Researched 2026-07-04, comparing the Pi Zero 2 W + Linux path against a bare-ESP
 Running Linux on an application CPU costs roughly **2–3x battery life** versus a microcontroller, for the same battery volume — this is the real cost of getting official app compatibility (librespot, Bluetooth casting) and an easier party-mode implementation path. Mitigations: larger battery (2x 18650 in parallel roughly doubles runtime), and/or a Buildroot-tuned image later to shave idle draw (active-streaming draw is dominated by CPU+radio, not OS bloat, so gains there are limited).
 
 An 18650 cell is 18mm × 65mm (roughly AA-sized but fatter/longer) — fits an iPod-classic-scale enclosure comfortably, but is likely too large for an iPod-nano-slim form factor. A slim LiPo pouch cell is the alternative if a thinner enclosure matters more than raw capacity/cost.
+
+### Storage
+Researched 2026-07-04. The Raspberry Pi Zero 2 W has no eMMC — a microSD slot is the only boot/primary storage option, so "SD vs. onboard flash" isn't actually a choice on this board. The real questions were reliability and endurance:
+
+- **Corruption risk**: ext4 (the default Pi root filesystem) can corrupt on sudden power loss, which matters here since hummy is battery-powered and could lose power mid-write if the battery dies rather than shutting down cleanly. Mitigation: mount the OS root **read-only with a RAM overlay** (overlayfs) so normal operation never writes to the card — eliminates OS corruption risk entirely. Recordings/local state can't live on the overlay (it resets on reboot), so they go on a **separate writable partition**, formatted **F2FS** (flash-friendly, more power-loss-resilient than ext4) rather than ext4.
+- **Write endurance**: local recording is a continuous-write workload, similar to a dashcam loop, which consumer microSD cards aren't built for. "High Endurance" cards exist for exactly this (SanDisk High Endurance: ~120,000 hours rated continuous write; Samsung PRO Endurance: ~43,800 hours) for barely more cost than a standard card.
+- **USB storage**: possible via the Zero 2 W's single USB OTG port, but that port is already earmarked for party-mode USB Bluetooth adapters — adding storage there means a hub, more power draw (worsening the already-tight battery numbers), and shared USB 2.0 bandwidth. Given microSD capacities go up to 1TB and recordings are cheap on space (~6GB for 100 hours of voice recording at 128kbps), there's no capacity reason to bother.
+
+**Decision**: single high-endurance microSD card (64–128GB is plenty), OS on read-only root + overlayfs, recordings/local state on a separate F2FS partition on the same card. No USB storage.
 
 ### Architecture decision: Linux vs. microcontroller
 Originally scoped around a bare ESP32 microcontroller running custom firmware. Decided 2026-07-04 to use a Raspberry Pi Zero 2 W running a lightweight Linux instead, because:
@@ -79,7 +88,7 @@ These need investigation before committing to the architecture:
 - ~~**Dual/multi Bluetooth output**~~ — **Narrowed 2026-07-04**: confirmed this is a Bluetooth protocol-level limitation (one A2DP sink per radio), not specific to any one platform. On Linux, the path is one USB Bluetooth adapter per simultaneous output device + PulseAudio `module-combine-sink` to mix the stream — still needs a hands-on proof of concept, but the approach is now clear.
 - ~~**ESP32 variant**~~ — moot: superseded by the move to Raspberry Pi Zero 2 W (see [Architecture decision](#architecture-decision-linux-vs-microcontroller)).
 - **Recording input**: choice of mic (onboard vs. external module) and how it interacts with simultaneous playback.
-- **Storage medium**: SD card (removable, cheap, larger capacity) vs. onboard/external flash (simpler, but capacity-limited) for recordings and any local caching.
+- ~~**Storage medium**~~ — **Resolved 2026-07-04**: see [Storage](#storage). High-endurance microSD, read-only root + overlayfs, separate F2FS partition for recordings. No onboard-flash option exists on the Pi Zero 2 W, and no capacity reason to add USB storage.
 - **Enclosure vs. battery choice**: 18650 (higher capacity, larger) vs. slim LiPo pouch cell (lower capacity, thinner) — depends on how slim the enclosure needs to be.
 
 ## Status
