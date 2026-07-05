@@ -11,7 +11,7 @@ hummy is a pocket-sized hardware music player with:
 - "Party mode" — simultaneous output to multiple Bluetooth receivers
 - Physical controls (volume, skip) and a customizable on-device display
 
-This README specs out the intended feature set and flags the open engineering questions that need answers before each feature is locked in.
+This README specs out the intended feature set and flags the open engineering questions that need answers before each feature is locked in. See [BOM.md](BOM.md) for the hardware parts list.
 
 ## Features
 
@@ -93,7 +93,7 @@ These need investigation before committing to the architecture:
 
 ## Status
 
-Early planning / spec stage. Architecture decided (Raspberry Pi Zero 2 W + Linux + librespot + BlueZ). No code written yet.
+Architecture decided (Raspberry Pi Zero 2 W + Linux + librespot + BlueZ). First BOM drafted — see [BOM.md](BOM.md). No code written yet.
 
 ## License
 
