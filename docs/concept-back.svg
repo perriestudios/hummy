@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" width="480" height="606" role="img" aria-label="Back view of the hummy device concept, showing the internal layout of the CM4 carrier board, battery, microphone, antenna, and USB-C port">
+  <style>
+    .device-body { fill: none; stroke: #212B33; stroke-width: 2; stroke-dasharray: 3 4; }
+    .internal-block { fill: none; stroke: #62727C; stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .internal-block-fill { fill: #62727C; opacity: 0.08; stroke: none; }
+    .internal-label { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 7.5px; letter-spacing: 0.06em; fill: #62727C; text-anchor: middle; }
+    .internal-mark { fill: #62727C; }
+    .antenna-mark { fill: none; stroke: #62727C; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+    .callout-line { stroke: #62727C; stroke-width: 1; fill: none; }
+    .callout-dot { fill: #C1793F; opacity: 0.85; }
+    .callout-eyebrow { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 8px; letter-spacing: 0.08em; fill: #C1793F; }
+    .callout-label { font-family: -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; fill: #212B33; }
+    text { text-anchor: start; }
+  </style>
+
+  <rect fill="#F1F5F6" x="0" y="0" width="380" height="480" />
+
+  <rect class="device-body" x="110" y="60" width="160" height="340" rx="32" ry="32" />
+
+  <path class="antenna-mark" d="M215,92 L221,80 L227,92 L233,80" />
+  <text class="internal-label" x="224" y="104">ANT</text>
+
+  <circle class="internal-block-fill" cx="190" cy="60" r="6" />
+  <circle class="internal-block" cx="190" cy="60" r="6" />
+
+  <rect class="internal-block-fill" x="134" y="100" width="112" height="80" rx="6" />
+  <rect class="internal-block" x="134" y="100" width="112" height="80" rx="6" />
+  <text class="internal-label" x="190" y="144">BATTERY CELL</text>
+
+  <rect class="internal-block-fill" x="134" y="200" width="112" height="120" rx="6" />
+  <rect class="internal-block" x="134" y="200" width="112" height="120" rx="6" />
+  <text class="internal-label" x="190" y="248">CM4 CARRIER PCB</text>
+  <rect class="internal-mark" x="145" y="260" width="18" height="7" opacity="0.4" />
+  <circle class="internal-mark" cx="160" cy="290" r="4" opacity="0.5" />
+
+  <rect class="internal-block-fill" x="178" y="390" width="24" height="10" rx="2" />
+  <rect class="internal-block" x="178" y="390" width="24" height="10" rx="2" />
+
+  <g class="callout">
+    <polyline class="callout-line" points="225,80 225,50 300,50" />
+    <circle class="callout-dot" cx="225" cy="80" r="2.3" />
+    <text class="callout-eyebrow" x="306" y="62">ANTENNA</text>
+    <text class="callout-label" x="306" y="76">Wi-Fi/BT · certified U.FL kit</text>
+  </g>
+
+  <g class="callout">
+    <polyline class="callout-line" points="190,60 190,38 24,38" />
+    <circle class="callout-dot" cx="190" cy="60" r="2.3" />
+    <text class="callout-eyebrow" x="24" y="50">AUDIO JACK</text>
+    <text class="callout-label" x="24" y="64">3.5mm wired output</text>
+  </g>
+
+  <g class="callout">
+    <polyline class="callout-line" points="134,140 24,140" />
+    <circle class="callout-dot" cx="134" cy="140" r="2.3" />
+    <text class="callout-eyebrow" x="24" y="154">BATTERY</text>
+    <text class="callout-label" x="24" y="168">18650 or LiPo — TBD</text>
+  </g>
+
+  <g class="callout">
+    <polyline class="callout-line" points="246,260 300,260" />
+    <circle class="callout-dot" cx="246" cy="260" r="2.3" />
+    <text class="callout-eyebrow" x="306" y="274">CARRIER PCB</text>
+    <text class="callout-label" x="306" y="288">Custom CM4 board</text>
+  </g>
+
+  <g class="callout">
+    <polyline class="callout-line" points="160,290 160,330 24,330" />
+    <circle class="callout-dot" cx="160" cy="290" r="2.3" />
+    <text class="callout-eyebrow" x="24" y="344">MIC</text>
+    <text class="callout-label" x="24" y="358">I2S MEMS microphone</text>
+  </g>
+
+  <g class="callout">
+    <polyline class="callout-line" points="190,400 190,430 300,430" />
+    <circle class="callout-dot" cx="190" cy="400" r="2.3" />
+    <text class="callout-eyebrow" x="306" y="444">CHARGE</text>
+    <text class="callout-label" x="306" y="458">USB-C port</text>
+  </g>
+</svg>

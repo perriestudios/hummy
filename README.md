@@ -13,6 +13,15 @@ hummy is a pocket-sized hardware music player with:
 
 This README specs out the intended feature set and flags the open engineering questions that need answers before each feature is locked in. See [BOM.md](BOM.md) for the hardware parts list.
 
+## Concept sketch
+
+Concept drawing of the physical device, for the eventual custom CM4 carrier PCB build (see [Architecture decision](#architecture-decision-linux-vs-microcontroller) and [PCB approach](#pcb-approach)). Not a fabrication drawing — button layout, display size, and enclosure material are all still open (see [Open questions](#open-questions--feasibility-research)), and the first prototype plan is an off-the-shelf Pi Zero 2 W, not this CM4 path.
+
+<p>
+  <img src="docs/concept-front.svg" alt="Front view concept: screen, menu button, transport controls, volume rocker" width="45%" />
+  <img src="docs/concept-back.svg" alt="Back view concept: CM4 carrier PCB, battery cell, mic, antenna, USB-C and audio jack" width="45%" />
+</p>
+
 ## Features
 
 ### Streaming (Wi-Fi)
